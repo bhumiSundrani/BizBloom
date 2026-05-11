@@ -1,26 +1,186 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Define brand colors and custom properties */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Primary brand colors */
+    --color-brand-dark: #0f0f23;
+    --color-brand-darker: #070712;
+    --color-brand-blue: #2563eb;
+    --color-brand-violet: #7c3aed;
+    --color-brand-border: rgba(255, 255, 255, 0.1);
+    --color-brand-muted: #a1a1aa;
+    --color-brand-light: #f4f4f5;
+    --color-gradient-primary: linear-gradient(135deg, #2563eb, #7c3aed);
+  }
+
+/* Global styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-white antialiased;
+    background-color: rgb(15, 15, 35);
+    color: rgb(255, 255, 255);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl;
+  }
+
+  h2 {
+    @apply text-3xl sm:text-4xl md:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  button {
+    @apply transition-all duration-200;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Component styles */
+@layer components {
+  /* Glass morphism card */
+  .glass-card {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl rounded-xl;
+  }
+
+  /* Gradient text utility */
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-400 via-violet-400 to-purple-400 text-transparent bg-clip-text;
+  }
+
+  /* Button with glow effect */
+  .btn-glow {
+    @apply relative overflow-hidden font-semibold transition-all duration-300 shadow-lg hover:shadow-xl;
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 40px rgba(37, 99, 235, 0.5), 0 0 30px rgba(124, 58, 237, 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* Brand button secondary */
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg font-semibold border border-white/10 hover:bg-white/10 transition-all duration-200;
+  }
+
+  /* Noise overlay background */
+  .noise-overlay {
+    @apply relative;
+    background-color: var(--color-brand-dark);
+  }
+
+  /* Section padding and centering */
+  .section-container {
+    @apply relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply text-center mb-16 md:mb-20;
+  }
+
+  .section-title h2 {
+    @apply mb-4 bg-gradient-to-r from-blue-400 via-violet-400 to-purple-400 text-transparent bg-clip-text;
+  }
+
+  .section-title p {
+    @apply max-w-2xl mx-auto text-zinc-400 text-lg;
+  }
+
+  /* Grid utilities */
+  .grid-3-auto {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .grid-4-auto {
+    @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4;
+  }
+
+  /* Scroll animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  /* Input styles */
+  input,
+  textarea,
+  select {
+    @apply w-full px-4 py-3 rounded-lg border border-white/10 bg-white/5 text-white placeholder-zinc-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-zinc-400;
+  }
+
+  /* Responsive font sizes */
+ @layer utilities {
+  .border-brand-border {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-brand-muted {
+    color: #a1a1aa;
+  }
+
+  .bg-brand-dark {
+    background-color: #0f0f23;
+  }
+}
+}
+
+/* Swiper carousel customization */
+@layer components {
+  .swiper {
+    @apply overflow-visible;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    @apply w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-all duration-200 flex items-center justify-center;
+    color: white;
+    font-size: 20px;
+  }
+
+  .swiper-button-next:after,
+  .swiper-button-prev:after {
+    @apply font-bold;
+  }
+
+  .swiper-pagination-bullet {
+    @apply bg-white/30 transition-all duration-200;
+  }
+
+  .swiper-pagination-bullet-active {
+    @apply bg-blue-600;
+  }
 }
